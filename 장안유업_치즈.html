@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>푸드페스타 · 장안유업 제품 리스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --ivory: #F4EFE6;
+    --gold: #B8973A;
+    --gold-light: #D4AF5A;
+    --gold-pale: #F0E4C0;
+    --warm-brown: #4A3728;
+    --mid-brown: #7A5C44;
+    --text-main: #2C1F14;
+    --text-sub: #7A6855;
+    --text-muted: #A89880;
+    --border: rgba(184, 151, 58, 0.2);
+    --border-strong: rgba(184, 151, 58, 0.45);
+    --shadow: 0 4px 24px rgba(74, 55, 40, 0.10);
+    --shadow-hover: 0 8px 36px rgba(74, 55, 40, 0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(160deg, #2C1F14 0%, #4A3728 55%, #7A5C44 100%);
+    padding: 44px 20px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23B8973A' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 1;
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .header-badge {
+    display: inline-block;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(184,151,58,0.45);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .header-title span {
+    color: var(--gold-light);
+  }
+  .header-sub {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.04em;
+    font-weight: 300;
+  }
+  .header-line {
+    margin: 20px 0 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(184,151,58,0.6), transparent);
+  }
+
+  /* ── Stats Bar ── */
+  .stats-bar {
+    background: var(--ivory);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    gap: 24px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    margin-top: 3px;
+  }
+  .stat-divider {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+  }
+
+  /* ── Filter Tabs ── */
+  .filter-wrap {
+    padding: 16px 20px 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-wrap::-webkit-scrollbar { display: none; }
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .filter-btn {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .filter-btn.active,
+  .filter-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #fff;
+  }
+
+  /* ── Cards ── */
+  .cards-wrap {
+    padding: 16px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.25s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .card:active { transform: scale(0.99); }
+  .card.hidden { display: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--ivory) 0%, #fff 100%);
+    cursor: pointer;
+  }
+  .card-num {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(184,151,58,0.35);
+  }
+  .card-titles { flex: 1; min-width: 0; }
+  .card-product-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--warm-brown);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .card-sku {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-toggle {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .card-toggle svg { width: 18px; height: 18px; }
+  .card.open .card-toggle { transform: rotate(180deg); }
+
+  /* ── Tags row ── */
+  .card-tags {
+    padding: 10px 16px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+  .tag-type-natural { background: #E8F4E8; color: #3A7A3A; }
+  .tag-type-processed { background: #E8EEF8; color: #3A5A9A; }
+  .tag-storage-ref { background: #E8F2F8; color: #2A6A8A; }
+  .tag-storage-frz { background: #F0E8F8; color: #6A3A9A; }
+  .tag-storage-both { background: #F8F0E8; color: #8A5A2A; }
+  .tag-weight { background: var(--gold-pale); color: var(--mid-brown); }
+
+  /* ── Detail body ── */
+  .card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .card.open .card-body { max-height: 600px; }
+
+  .detail-grid {
+    padding: 14px 16px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .detail-item { display: flex; flex-direction: column; gap: 3px; }
+  .detail-item.full { grid-column: 1 / -1; }
+  .detail-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .detail-value {
+    font-size: 13px;
+    color: var(--text-main);
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .detail-value.highlight {
+    color: var(--mid-brown);
+    font-weight: 600;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 12.5px;
+  }
+
+  .divider-detail {
+    height: 1px;
+    background: var(--border);
+    margin: 0 16px;
+    grid-column: 1/-1;
+  }
+
+  .usage-box {
+    margin: 0 16px 16px;
+    background: linear-gradient(135deg, var(--ivory), #fff);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+  }
+  .usage-box-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .usage-box-text {
+    font-size: 12.5px;
+    color: var(--text-main);
+    line-height: 1.6;
+  }
+  .usage-box-channel {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--text-sub);
+  }
+  .usage-box-channel strong {
+    color: var(--mid-brown);
+    font-weight: 500;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 32px;
+    padding: 20px;
+    text-align: center;
+  }
+  .footer-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-strong), transparent);
+    margin-bottom: 16px;
+  }
+  .footer-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">Product Catalogue · 2026</div>
+    <div class="header-title">푸드페스타<br><span>장안유업</span> 제품 리스트</div>
+    <div class="header-line"></div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">10</div>
+    <div class="stat-label">총 제품</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">4</div>
+    <div class="stat-label">자연치즈</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-label">가공치즈</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">수입산</div>
+  </div>
+</div>
+
+<div class="filter-wrap">
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterCards('all', this)">전체 (10)</button>
+    <button class="filter-btn" onclick="filterCards('가공치즈', this)">가공치즈</button>
+    <button class="filter-btn" onclick="filterCards('자연치즈', this)">자연치즈</button>
+    <button class="filter-btn" onclick="filterCards('냉장', this)">냉장</button>
+    <button class="filter-btn" onclick="filterCards('냉동', this)">냉동</button>
+  </div>
+</div>
+
+<div class="cards-wrap" id="cardsWrap">
+
+  <!-- Card 1 -->
+  <div class="card" data-type="가공치즈" data-storage="냉장,냉동" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num">1</div>
+      <div class="card-titles">
+        <div class="card-product-name">스트링치즈48</div>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-type-processed">가공치즈</span>
+      <span class="tag tag-storage-both">냉장/냉동</span>
+      <span class="tag tag-weight">2 kg</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">스펙</span>
+          <span class="detail-value">φ20mm × 45mm</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">치즈 함량</span>
+          <span class="detail-value highlight">모짜렐라 48%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">보관 방법</span>
+          <span class="detail-value">냉장 60일 / 냉동 180일</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">원산지</span>
+          <span class="detail-value">외국산 (미국, 유럽 외)</span>
+        </div>
+      </div>
+      <div class="usage-box">
+        <div class="usage-box-label">용도 및 소구점</div>
+        <div class="usage-box-text">핫도그, 치즈볼 제조에 적합한 치즈</div>
+        <div class="usage-box-channel">주 사용처 · <strong>핫도그, 치즈볼 제조사, 프랜차이즈</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card" data-type="가공치즈" data-storage="냉동" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num">2</div>
+      <div class="card-titles">
+        <div class="card-product-name">피자스트링치즈(반달)</div>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-type-processed">가공치즈</span>
+      <span class="tag tag-storage-frz">냉동</span>
+      <span class="tag tag-weight">2 kg</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">스펙</span>
+          <span class="detail-value">φ7mm × 224mm</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">치즈 함량</span>
+          <span class="detail-value highlight">모짜렐라 91%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">보관 방법</span>
+          <span class="detail-value">냉동 180일</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">원산지</span>
+          <span class="detail-value">외국산 (미국, 유럽 외)</span>
+        </div>
+      </div>
+      <div class="usage-box">
+        <div class="usage-box-label">용도 및 소구점</div>
+        <div class="usage-box-text">피자 크러스트에 사용되는 치즈(반달 모양)</div>
+        <div class="usage-box-channel">주 사용처 · <strong>피자 프랜차이즈 및 냉동피자 제조사</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="card" data-type="가공치즈" data-storage="냉동" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num">3</div>
+      <div class="card-titles">
+        <div class="card-product-name">피자스트링치즈(원형)</div>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-type-processed">가공치즈</span>
+      <span class="tag tag-storage-frz">냉동</span>
+      <span class="tag tag-weight">2 kg</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">스펙</span>
+          <span class="detail-value">φ11mm × 250mm</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">치즈 함량</span>
+          <span class="detail-value highlight">모짜렐라 76%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">보관 방법</span>
+          <span class="detail-value">냉동 180일</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">원산지</span>
+          <span class="detail-value">외국산 (미국, 유럽 외)</span>
+        </div>
+      </div>
+      <div class="usage-box">
+        <div class="usage-box-label">용도 및 소구점</div>
+        <div class="usage-box-text">피자 크러스트에 사용되는 치즈(원형 모양)</div>
+        <div class="usage-box-channel">주 사용처 · <strong>피자 프랜차이즈 및 냉동피자 제조사</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="card" data-type="자연치즈" data-storage="냉장,냉동" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num">4</div>
+      <div class="card-titles">
+        <div class="card-product-name">모짜렐라치즈 슬라이스</div>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-type-natural">자연치즈</span>
+      <span class="tag tag-storage-both">냉장/냉동</span>
+      <span class="tag tag-weight">1 kg</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">스펙</span>
+          <span class="detail-value">90×90mm × 4mm</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">치즈 함량</span>
+          <span class="detail-value highlight">모짜렐라 100%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">보관 방법</span>
+          <span class="detail-value">냉장 60일 / 냉동 180일</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">원산지</span>
+          <span class="detail-value">외국산 (미국, 유럽 외)</span>
+        </div>
+      </div>
+      <div class="usage-box">
+        <div class="usage-box-label">용도 및 소구점</div>
+        <div class="usage-box-text">샌드위치, 햄버거에 적합한 사각모양의 치즈</div>
+        <div class="usage-box-channel">주 사용처 · <strong>샌드위치, 햄버거 제조 및 프랜차이즈</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 5 -->
+  <div class="card" data-type="자연치즈" data-storage="냉장,냉동" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num">5</div>
+      <div class="card-titles">
+        <div class="card-product-name">비앙카 체다 슬라이스 치즈14g</div>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-type-natural">자연치즈</span>
+      <span class="tag tag-storage-both">냉장/냉동</span>
+      <span class="tag tag-weight">2 kg</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">스펙</span>
+          <span class="detail-value">90×90mm × 1.6mm</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">치즈 함량</span>
+          <span class="detail-value highlight">프로볼론 100%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">보관 방법</span>
+          <span class="detail-value">냉장 60일 / 냉동 180일</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">원산지</span>
+          <span class="detail-value">외국산 (미국, 유럽 외)</span>
+        </div>
+      </div>
+      <div class="usage-box">
+        <div class="usage-box-label">용도 및 소구점</div>
+        <div class="usage-box-text">미국산 100% 체다 슬라이스 치즈</div>
+        <div class="usage-box-channel">주 사용처 · <strong>샌드위치, 햄버거 제조 및 프랜차이즈</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 6 -->
+  <div class="card" data-type="자연치즈" data-storage="냉장,냉동" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num">6</div>
+      <div class="card-titles">
+        <div class="card-product-name">63mm 라운드 슬라이스 치즈</div>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-type-natural">자연치즈</span>
+      <span class="tag tag-storage-both">냉장/냉동</span>
+      <span class="tag tag-weight">1 kg</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">스펙</span>
+          <span class="detail-value">φ63mm × 3mm</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">치즈 함량</span>
+          <span class="detail-value highlight">모짜렐라 100%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">보관 방법</span>
+          <span class="detail-value">냉장 60일 / 냉동 180일</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">원산지</span>
+          <span class="detail-value">독일산</span>
+        </div>
+      </div>
+      <div class="usage-box">
+        <div class="usage-box-label">용도 및 소구점</div>
+        <div class="usage-box-text">원형 모양의 모짜렐라 100% 자연치즈</div>
+        <div class="usage-box-channel">주 사용처 · <strong>카프레제 샐러드 및 샌드위치 제조</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 7 -->
+  <div class="card" data-type="자연치즈" data-storage="냉장" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num">7</div>
+      <div class="card-titles">
+        <div class="card-product-name">아이리쉬그릴링치즈</div>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-type-natural">자연치즈</span>
+      <span class="tag tag-storage-ref">냉장</span>
+      <span class="tag tag-weight">300 g</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">스펙</span>
+          <span class="detail-value">90×90mm × 100mm</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">치즈 함량</span>
+          <span class="detail-value highlight">모짜렐라 100%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">보관 방법</span>
+          <span class="detail-value">냉장 90일</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">원산지</span>
+          <span class="detail-value">아일랜드산</span>
+        </div>
+      </div>
+      <div class="usage-box">
+        <div class="usage-box-label">용도 및 소구점</div>
+        <div class="usage-box-text">버터향이 느껴지는 아일랜드산 자연치즈</div>
+        <div class="usage-box-channel">주 사용처 · <strong>온라인, 홈쇼핑 외 B2C채널 판매용</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 8 -->
+  <div class="card" data-type="가공치즈" data-storage="냉장" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num">8</div>
+      <div class="card-titles">
+        <div class="card-product-name">스위트크림치즈S</div>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-type-processed">가공치즈</span>
+      <span class="tag tag-storage-ref">냉장</span>
+      <span class="tag tag-weight">2 kg</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">스펙</span>
+          <span class="detail-value">2kg 파우치</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">치즈 함량</span>
+          <span class="detail-value highlight">크림치즈 50%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">보관 방법</span>
+          <span class="detail-value">냉장 90일</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">원산지</span>
+          <span class="detail-value">미국산</span>
+        </div>
+      </div>
+      <div class="usage-box">
+        <div class="usage-box-label">용도 및 소구점</div>
+        <div class="usage-box-text">베이커리류에 적용이 용이한 달콤한 타입의 크림치즈</div>
+        <div class="usage-box-channel">주 사용처 · <strong>베이커리 공장, 프랜차이즈</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 9 -->
+  <div class="card" data-type="가공치즈" data-storage="냉장" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num">9</div>
+      <div class="card-titles">
+        <div class="card-product-name">Kiri크림치즈필링</div>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-type-processed">가공치즈</span>
+      <span class="tag tag-storage-ref">냉장</span>
+      <span class="tag tag-weight">1 kg</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">스펙</span>
+          <span class="detail-value">1kg 파우치</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">치즈 함량</span>
+          <span class="detail-value highlight">끼리크림치즈 40% + 모짜렐라</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">보관 방법</span>
+          <span class="detail-value">냉장 90일</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">원산지</span>
+          <span class="detail-value">외국산 (프랑스, 미국 외)</span>
+        </div>
+      </div>
+      <div class="usage-box">
+        <div class="usage-box-label">용도 및 소구점</div>
+        <div class="usage-box-text">Kiri 크림치즈를 베이스로 베이커리류에 적합</div>
+        <div class="usage-box-channel">주 사용처 · <strong>베이커리 공장, 프랜차이즈</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 10 -->
+  <div class="card" data-type="가공치즈" data-storage="냉장" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="card-num">10</div>
+      <div class="card-titles">
+        <div class="card-product-name">콰트로하이멜트</div>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-type-processed">가공치즈</span>
+      <span class="tag tag-storage-ref">냉장</span>
+      <span class="tag tag-weight">2.5 kg</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">스펙</span>
+          <span class="detail-value">2.5kg 파우치</span>
+        </div>
+        <div class="detail-item full">
+          <span class="detail-label">치즈 함량</span>
+          <span class="detail-value highlight">체다 67% · 고다 4% · 프로볼론 3% · 에멘탈 1%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">보관 방법</span>
+          <span class="detail-value">냉장 90일</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">원산지</span>
+          <span class="detail-value">외국산 (미국, 유럽 외)</span>
+        </div>
+      </div>
+      <div class="usage-box">
+        <div class="usage-box-label">용도 및 소구점</div>
+        <div class="usage-box-text">4가지 치즈가 혼합되어있는 제품으로, 풍미가 좋으며 내열성을 가지고 있는 슈레드 치즈</div>
+        <div class="usage-box-channel">주 사용처 · <strong>소시지, 베이커리, 육포 외 제조에 적합</strong></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /cards-wrap -->
+
+<div class="footer">
+  <div class="footer-line"></div>
+  <div class="footer-brand">장안유업 Co., Ltd.</div>
+  <div class="footer-text">본 자료는 푸드페스타용 문서입니다 · 2026.03.16</div>
+</div>
+
+<script>
+  function toggleCard(card) {
+    card.classList.toggle('open');
+  }
+
+  function filterCards(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      if (type === 'all') {
+        card.classList.remove('hidden');
+      } else if (type === '가공치즈' || type === '자연치즈') {
+        card.classList.toggle('hidden', card.dataset.type !== type);
+      } else {
+        card.classList.toggle('hidden', !card.dataset.storage.includes(type));
+      }
+    });
+  }
+
+  // Stagger animation
+  document.querySelectorAll('.card').forEach((c, i) => {
+    c.style.animationDelay = (i * 0.05) + 's';
+  });
+</script>
+</body>
+</html>

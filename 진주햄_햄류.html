@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>진주햄 카탈로그 | Since 1963</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B3E;
+    --navy-mid: #1A2D5A;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E9C8;
+    --cream: #FAF7F0;
+    --white: #FFFFFF;
+    --gray-100: #F4F4F2;
+    --gray-200: #E8E6E0;
+    --gray-500: #8A8680;
+    --gray-700: #4A4640;
+    --red: #C0392B;
+    --green-dark: #2C5F4A;
+    --orange: #D4602A;
+    --olive: #5C6B2E;
+    --text-main: #1A1814;
+    --text-sub: #5A5650;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 20px rgba(13,27,62,0.08);
+    --shadow-lg: 0 16px 48px rgba(13,27,62,0.16);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--navy); color: var(--text-main); overflow-x: hidden; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100svh;
+    background: linear-gradient(160deg, #060E23 0%, #0D1B3E 45%, #162444 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 60px 24px 80px; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 55% at 50% 35%, rgba(201,168,76,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-dot { position: absolute; border-radius: 50%; pointer-events: none; }
+  .hero-dot:nth-child(1) { width:300px;height:300px; top:-80px;right:-80px; background:rgba(201,168,76,0.04); }
+  .hero-dot:nth-child(2) { width:200px;height:200px; bottom:60px;left:-60px; background:rgba(201,168,76,0.04); }
+  .hero-vline {
+    position: absolute; left:50%; transform:translateX(-50%); width:1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.5), transparent);
+  }
+  .hero-vline.top{top:0;height:80px;} .hero-vline.bot{bottom:0;height:80px;}
+  .hero-since { font-size:10px;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;margin-bottom:24px; opacity:0;animation:fadeUp .8s .2s ease forwards; }
+  .hero-logo { font-family:'Playfair Display',serif;font-size:72px;font-weight:900;color:var(--white);line-height:1;margin-bottom:4px; opacity:0;animation:fadeUp .8s .4s ease forwards; }
+  .hero-logo span{color:var(--gold);}
+  .hero-sub { font-family:'Noto Serif KR',serif;font-size:14px;color:rgba(255,255,255,.5);letter-spacing:.18em;margin-bottom:40px; opacity:0;animation:fadeUp .8s .6s ease forwards; }
+  .hero-tag { display:inline-block;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);border-radius:50px;padding:10px 26px;font-family:'Noto Serif KR',serif;font-size:13px;color:var(--gold-light);letter-spacing:.06em;margin-bottom:60px; opacity:0;animation:fadeUp .8s .8s ease forwards; }
+  .hero-scroll { display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.28);font-size:10px;letter-spacing:.22em;text-transform:uppercase; opacity:0;animation:fadeUp .8s 1.1s ease forwards; }
+  .scroll-dot { width:6px;height:6px;border-radius:50%;background:var(--gold);animation:bounce 1.6s ease-in-out infinite; }
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ── PAGE SHELL ── */
+  .page { background: var(--cream); }
+
+  /* ── SECTION HELPERS ── */
+  .section { padding-bottom: 48px; }
+  .sh { padding: 52px 22px 28px; }
+  .sh-label { font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px; }
+  .sh-title { font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--navy);line-height:1.2; }
+  .sh-title.light{color:var(--white);}
+  .sh-desc { font-size:13px;color:var(--text-sub);line-height:1.78;margin-top:8px; }
+  .sh-desc.light{color:rgba(255,255,255,.52);}
+  .gold-divider { height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:0 22px;opacity:.3; }
+
+  /* ── DARK BG ── */
+  .dark-bg { background:var(--navy); padding:60px 0 52px; }
+  .dark-bg .sh { padding-top:0; }
+
+  /* ── HISTORY ── */
+  .timeline { position:relative;padding-left:22px;margin-top:4px; }
+  .timeline::before { content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,.15)); }
+  .tl-group { margin-bottom:30px; }
+  .tl-era { display:inline-block;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;letter-spacing:.12em;padding:4px 12px;border-radius:20px;margin-bottom:16px; }
+  .tl-item { position:relative;padding-left:18px;margin-bottom:11px; }
+  .tl-item::before { content:'';position:absolute;left:-26px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--gold);border:2px solid var(--navy); }
+  .tl-year { font-size:11px;color:var(--gold-light);font-weight:700;letter-spacing:.04em;margin-bottom:2px; }
+  .tl-text { font-size:13px;color:rgba(255,255,255,.72);line-height:1.62; }
+
+  /* ── BRAND CARDS ── */
+.brand-list { display:flex;flex-direction:column;gap:14px;padding:0 20px; }
+  .brand-list .brand-card {
+    background:var(--white);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:row;align-items:stretch;
+    border:1px solid var(--gray-200);
+  }
+  .bc-image {
+    width:120px;min-width:120px;height:120px;
+    overflow:hidden;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .bc-image img {
+    width:100%;height:100%;object-fit:contain;
+  }
+  .bc-content { padding:18px 18px 18px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px; }
+  .bc-name { font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:var(--navy); }
+  .bc-en { font-size:11px;color:var(--gray-500);margin-top:1px; }
+  .bc-text { font-size:13px;color:var(--text-sub);line-height:1.74;margin-top:4px; }
+  .bc-badge { display:inline-block;margin-top:8px;background:var(--gold-pale);color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.1em;padding:4px 11px;border-radius:20px;width:fit-content; }
+
+  /* ── FACTORY ── */
+  .factory-bg { background:var(--gray-100); }
+  .info-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px; }
+  .info-card { background:var(--white);border-radius:var(--radius-sm);padding:15px;box-shadow:0 2px 8px rgba(0,0,0,.05); }
+  .ic-label { font-size:10px;color:var(--gray-500);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px; }
+  .ic-val { font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.4; }
+  .ic-sub { font-size:11px;font-weight:400;color:var(--gray-500); }
+  .process-list { padding:24px 20px 0;display:flex;flex-direction:column; }
+  .pi { display:flex;align-items:flex-start;gap:14px;padding:17px 0;border-bottom:1px solid var(--gray-200); }
+  .pi:last-child{border-bottom:none;}
+  .pi-num { width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:'Playfair Display',serif;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+  .pi-title { font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px; }
+  .pi-desc { font-size:12.5px;color:var(--text-sub);line-height:1.65; }
+
+  /* ── STICKY NAV ── */
+  .cat-nav {
+    position:sticky;top:0;z-index:100;background:var(--white);
+    border-bottom:2px solid var(--gray-200);
+    display:flex;overflow-x:auto;padding:0 12px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .cat-nav::-webkit-scrollbar{display:none;}
+  .cn-btn {
+    flex-shrink:0;padding:13px 14px;font-size:12px;font-weight:600;
+    color:var(--gray-500);background:none;border:none;cursor:pointer;
+    white-space:nowrap;border-bottom:2.5px solid transparent;
+    transition:color .2s,border-color .2s;font-family:'Noto Sans KR',sans-serif;
+    margin-bottom:-2px;
+  }
+  .cn-btn.active,.cn-btn:hover{color:var(--navy);border-bottom-color:var(--gold);}
+
+  /* ── PRODUCT SECTION ── */
+  .ps { padding:40px 0 8px; }
+  .ps-head { padding:0 20px 20px;display:flex;align-items:center;gap:10px; }
+  .cat-badge {
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 18px;border-radius:50px;font-size:14px;
+    font-weight:700;font-family:'Noto Serif KR',serif;
+  }
+  .cb-bacon{background:#FFF0EE;color:var(--red);}
+  .cb-vienna{background:#EDF5F0;color:var(--green-dark);}
+  .cb-press{background:#FFF4EC;color:var(--orange);}
+  .cb-frank{background:#FFF9E0;color:#7A5A00;}
+  .cb-bulk{background:#F0F0FF;color:#3A3A8A;}
+  .cb-hmr{background:#FFF0F8;color:#8A2A5A;}
+  .cb-cert{background:#E8F4FF;color:#1A4A7A;}
+
+  /* ── PRODUCT CARDS ── */
+  .product-cards { display:flex;flex-direction:column;gap:12px;padding:0 20px 32px; }
+  .pc {
+    background:var(--white);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .pc-top { padding:18px 18px 14px;border-bottom:1px solid var(--gray-100); }
+  .pc-name { font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:var(--navy);line-height:1.35;margin-bottom:5px; }
+  .pc-tag { font-size:12.5px;color:var(--text-sub);line-height:1.62; }
+  .pc-specs { display:grid;gap:0; }
+  .pc-specs.c3{grid-template-columns:repeat(3,1fr);}
+  .pc-specs.c4{grid-template-columns:repeat(4,1fr);}
+  .spec { padding:11px 14px;border-right:1px solid var(--gray-100);text-align:center; }
+  .spec:last-child{border-right:none;}
+  .sl { font-size:9.5px;color:var(--gray-500);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px; }
+  .sv { font-size:13px;font-weight:700;color:var(--navy); }
+  .sv.g{color:var(--gold);}
+  .sv.r{color:var(--red);}
+
+  /* ── BULK GRID (범용제품) ── */
+  .bulk-sub { padding:0 20px 12px; }
+  .bulk-cat-title {
+    display:flex;align-items:center;gap:8px;
+    font-family:'Noto Serif KR',serif;font-size:15px;font-weight:700;color:var(--navy);
+    padding:16px 20px 12px;
+  }
+  .bulk-cat-title::before{content:'';display:inline-block;width:4px;height:18px;background:var(--gold);border-radius:2px;}
+  .bulk-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px 16px; }
+  .bg-card { background:var(--white);border-radius:var(--radius-sm);padding:14px 12px;box-shadow:var(--shadow); }
+  .bg-name { font-size:13px;font-weight:700;color:var(--navy);line-height:1.35;margin-bottom:4px; }
+  .bg-shelf { font-size:10px;color:var(--gold);font-weight:600;margin-bottom:8px; }
+  .bg-info { font-size:11px;color:var(--text-sub);line-height:1.6; }
+  .bg-specs { display:flex;flex-wrap:wrap;gap:4px;margin-top:8px; }
+  .bg-spec { background:var(--gray-100);border-radius:4px;padding:3px 7px;font-size:10px;color:var(--navy);font-weight:600; }
+
+  /* ── CLIENTS ── */
+  .client-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 20px; }
+  .cl-item { background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-sm);padding:14px 6px;text-align:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.02em; }
+  .cl-item.t1{background:rgba(201,168,76,.13);border-color:rgba(201,168,76,.28);color:var(--gold-light);}
+
+  /* ── CUSTOMIZING ── */
+  .custom-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px; }
+  .cus-card { background:var(--white);border-radius:var(--radius-sm);padding:18px 14px;box-shadow:var(--shadow); }
+  .cus-icon{font-size:26px;margin-bottom:9px;}
+  .cus-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px;line-height:1.35;}
+  .cus-desc{font-size:11.5px;color:var(--text-sub);line-height:1.65;}
+
+  /* ── CERT ── */
+  .cert-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px; }
+  .cert-card { background:var(--white);border-radius:var(--radius-sm);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px; }
+  .cert-badge { display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.08em; }
+  .cert-badge.haccp{background:#E8F4E8;color:#2A7A2A;}
+  .cert-badge.fssc{background:#E8EEF8;color:#1A3A7A;}
+  .cert-badge.eu{background:#FFF0E8;color:#8A3A0A;}
+  .cert-name{font-size:13px;font-weight:700;color:var(--navy);line-height:1.4;}
+  .cert-desc{font-size:11.5px;color:var(--text-sub);line-height:1.6;}
+
+  /* ── CONTACT ── */
+  .contact-bg { background:var(--navy);padding:52px 0; }
+  .contact-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px;margin-top:4px; }
+  .contact-card { background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-sm);padding:18px 16px; }
+  .contact-label { font-size:10px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:8px; }
+  .contact-addr { font-size:12.5px;color:rgba(255,255,255,.75);line-height:1.7; }
+  .contact-tel { font-size:14px;font-weight:700;color:var(--white);margin-top:6px; }
+
+  /* ── FOOTER ── */
+  .footer { background:#050A18;padding:48px 24px 64px;text-align:center; }
+  .footer-logo{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--white);margin-bottom:4px;}
+  .footer-logo span{color:var(--gold);}
+  .footer-since{font-size:10px;color:var(--gold);letter-spacing:.32em;text-transform:uppercase;margin-bottom:22px;}
+  .footer-info{font-size:12px;color:rgba(255,255,255,.3);line-height:1.9;margin-bottom:24px;}
+  .footer-url{display:inline-block;border:1px solid rgba(201,168,76,.4);border-radius:50px;padding:10px 26px;font-size:12.5px;color:var(--gold);text-decoration:none;letter-spacing:.05em;}
+
+  /* ── NOTICE ── */
+  .notice { font-size:11px;color:var(--gray-500);padding:0 20px;margin-top:-12px;margin-bottom:16px;line-height:1.7; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="hero-dot"></div><div class="hero-dot"></div>
+  <div class="hero-vline top"></div>
+  <div class="hero-vline bot"></div>
+  <div class="hero-since">Since 1963</div>
+  <div class="hero-logo">
+    <img src="https://drive.google.com/thumbnail?id=1C4qro3B0Bfr_0tTqXjr7g5Xd1jXGXRBR" alt="Jinju" style="height:60px; width:auto; object-fit:contain;" />
+  </div>
+  <div class="hero-sub">대한민국 최초의 육가공 기업 · 진주햄</div>
+
+  <div class="hero-scroll"><div class="scroll-dot"></div>스크롤하여 탐색</div>
+</div>
+<div class="page">
+
+<!-- ═══════════════ HISTORY ═══════════════ -->
+<div class="dark-bg" id="history">
+  <div style="padding:0 22px">
+    <div class="sh" style="padding-left:0;padding-right:0">
+      <div class="sh-label">Our History</div>
+      <div class="sh-title light">60년의 발자취</div>
+      <div class="sh-desc light">대한민국 최초의 육가공 기업으로 1963년 설립 이래, 변함없는 품질로 국민의 식탁을 책임져 왔습니다.</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-group">
+        <div class="tl-era">1960s – 1990s 창립기</div>
+        <div class="tl-item"><div class="tl-year">1963</div><div class="tl-text">회사창립(상호:평화상사)</div></div>
+        <div class="tl-item"><div class="tl-year">1980</div><div class="tl-text">국내 최초 비엔나 소시지인 '줄줄이 비엔나' 출시</div></div>
+        <div class="tl-item"><div class="tl-year">1983</div><div class="tl-text">제 1공장 준공(양산공장)</div></div>
+        <div class="tl-item"><div class="tl-year">1985</div><div class="tl-text">어육소시지'천하장사'출시</div></div>
+        <div class="tl-item"><div class="tl-year">1990</div><div class="tl-text">국내 최초 직화구이 생산 라인 설치 및 가동</div></div>
+      </div>
+      <div class="tl-group">
+        <div class="tl-era">2000s – 2013 성장기</div>
+        <div class="tl-item"><div class="tl-year">2003</div><div class="tl-text">축육 햄, 소시지 HACCP 취득</div></div>
+        <div class="tl-item"><div class="tl-year">2007</div><div class="tl-text">비엔나 라인 무균설비 클린룸 설비 구축, 슬라이스햄 설비 도입</div></div>
+        <div class="tl-item"><div class="tl-year">2008</div><div class="tl-text">천하장사 수출 개시</div></div>
+        <div class="tl-item"><div class="tl-year">2012</div><div class="tl-text">수출 누계약 400만불 돌파, 뽀로로, 토마스와친구들 라이선스 계약 체결</div></div>
+        <div class="tl-item"><div class="tl-year">2013</div><div class="tl-text">천하장사 중국 브랜드 '대력천장'런칭, 수출 누계약 1,000만불 돌파, 육가공 설비 증설 단행 (30억원 규모), 베이컨류 HACCP인증</div></div>
+      </div>
+      <div class="tl-group">
+        <div class="tl-era">2014 – 현재</div>
+        <div class="tl-item"><div class="tl-year">2014</div><div class="tl-text">진주햄 CI교체, 수출용 제품 식품이력추적제 도입, 어육소시지 HACCP인증, 논산공장 설비 최신화 투자 집행(15억원 규모)</div></div>
+        <div class="tl-item"><div class="tl-year">2015</div><div class="tl-text">수제맥주 제조사 카브루 인수, 프리미엄 브랜드 '육공방' 출시</div></div>
+        <div class="tl-item"><div class="tl-year">2016</div><div class="tl-text">크래프트하우스 '공방' 합자 법인 설립, 비가열 생(生)소시지 출시</div></div>
+        <div class="tl-item"><div class="tl-year">2018</div><div class="tl-text">베트남 합작회사 '마산진주'설립, 한국무역협회 '천만불 수출의 탑'(제55회 무역의 날)수상</div></div>
+        <div class="tl-item"><div class="tl-year">2021</div><div class="tl-text">천하장사 '더 건강하닭' 출시</div></div>
+        <div class="tl-item"><div class="tl-year">2023</div><div class="tl-text">FSSC22000 인증 취득</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ BRAND ═══════════════ -->
+<div class="section" id="brand">
+  <div class="sh">
+    <div class="sh-label">Our Brand</div>
+    <div class="sh-title">진주햄의 브랜드</div>
+    <div class="sh-desc">60년의 노하우로 각 고객층의 입맛에 맞는 다양한 브랜드를 운영합니다.</div>
+  </div>
+  <div class="brand-list">
+    <div class="brand-card">
+      <div class="bc-image" style="background:#FFF0FF; width:120px; min-width:120px; height:120px; overflow:hidden;">
+  <img src="https://lh3.googleusercontent.com/k6-2z3rZ3FYPZmKFCaV7UIGGhz2B96BqzXk1tn369ltRzcF_LdcAQXrhFzbi0crkotByV1GAhAPehCtESWrNrfD2XwHfK0NJJojVXGo1500d03CEUouIiw=s0" 
+       alt="천하장사" 
+       style="width:100%; height:100%; object-fit:contain;" />
+</div>
+      <div class="bc-content">
+        <div class="bc-name">대한민국 국민간식! 천하장사</div>
+        <div class="bc-text">꾸준히 사랑 받고 있는 대한민국 국민간식 브랜드</div>
+      </div>
+    </div>
+    <div class="brand-card">
+     <div class="bc-image" style="background:#FFF0FF; width:120px; min-width:120px; height:120px; overflow:hidden;">
+  <img src="https://drive.google.com/thumbnail?id=1eR3DoERS5PkK03dbsX8KXzcINy_lcBSq" 
+       alt="더블링" 
+       style="width:100%; height:100%; object-fit:contain;" />
+</div>
+
+      <div class="bc-content">
+        <div class="bc-name">치즈를 통째로 넣은 천하장사 더블링</div>
+        <div class="bc-text">국내 최초 치즈 폭탄 소시지</div>
+      </div>
+    </div>
+    <div class="brand-card">
+       <div class="bc-image" style="background:#FFF0FF; width:120px; min-width:120px; height:120px; overflow:hidden;">
+  <img src="https://lh3.googleusercontent.com/t4Q83H1s-FCLqn97BEZve3Lit85yop3aQxmGFsVHnXQPdzRDuJA8KQbAgFT21sAy2RKymGbG7oAxYcMyO0VMq2k_6V8lzoCXGiVv81yr_o9lF2ApZjF-97Y=s0" 
+       alt="건강하닭" 
+       style="width:100%; height:100%; object-fit:contain;" />
+</div>
+
+      <div class="bc-content">
+        <div class="bc-name">고단백 저지방 영양 간식!  천하장사 더 건강하닭</div>
+        <div class="bc-text">닭가슴살로 만든 고단백 영양간식 소시지</div>
+      </div>
+    </div>
+    <div class="brand-card">
+   <div class="bc-image" style="background:#FFF0FF; width:120px; min-width:120px; height:120px; overflow:hidden;">
+  <img src="https://drive.google.com/thumbnail?id=19ehLgn0PtzrKSQuAgI9lgmZ7dpMj1NqZ" 
+       alt="정통햄명가 진주햄" 
+       style="width:100%; height:100%; object-fit:contain;" />
+</div>
+
+      <div class="bc-content">
+        <div class="bc-name">정통햄명가 진주햄</div>
+        <div class="bc-text"> 대한민국 최초의 육가공 브랜드로 최고의 맛과 품질을 제공합니다. </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="gold-divider"></div>
+
+<!-- ═══════════════ FACTORY ═══════════════ -->
+<div class="section factory-bg" id="factory">
+  <div class="sh">
+    <div class="sh-label">Factory</div>
+    <div class="sh-title">생산 공장</div>
+    <div class="sh-desc">충남 논산시에 위치한 진주햄 육가공 생산공장. HACCP·FSSC22000 인증을 받은 위생적인 환경에서 최고 품질의 제품을 생산합니다.</div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-label">설립</div><div class="ic-val">1989년 02월</div></div>
+    <div class="info-card"><div class="ic-label">부지면적</div><div class="ic-val">38,369㎡ <span class="ic-sub">(약 10,000평)</span></div></div>
+    <div class="info-card"><div class="ic-label">건물면적</div><div class="ic-val">13,008㎡ <span class="ic-sub">(약 4,000평)</span></div></div>
+    <div class="info-card"><div class="ic-label">근무자</div><div class="ic-val">113명</div></div>
+    <div class="info-card" style="grid-column:1/-1"><div class="ic-label">인증 현황</div><div class="ic-val">HACCP : 소시지(살균/비살균), 베이컨(살균/비살균), 프레스햄, 식육함유가공품, 기타어육가공품, 어육소시지, 두류가공품 · FSSC22000 · 중국 수출 수산물 인증 · EU 수출 수산물 인증</div></div>
+  </div>
+  <div class="process-list">
+    <div class="pi"><div class="pi-num">1</div><div><div class="pi-title">원료 해동 및 선별</div><div class="pi-desc">냉동·냉장 원육과 부재료를 해동한 후, 지방과 이물 등을 제거하는 전처리 공정</div></div></div>
+    <div class="pi"><div class="pi-num">2</div><div><div class="pi-title">염지 및 배합</div><div class="pi-desc">레시피 기준에 따라 원료육과 부재료를 계량·혼합하여 염지 진행</div></div></div>
+    <div class="pi"><div class="pi-num">3</div><div><div class="pi-title">충진</div><div class="pi-desc">배합된 원료를 규격에 맞게 일정한 형태로 충진</div></div></div>
+    <div class="pi"><div class="pi-num">4</div><div><div class="pi-title">열처리</div><div class="pi-desc">온도·습도·훈연 조건을 정밀하게 제어하여 품질과 안전성, 식감을 완성</div></div></div>
+    <div class="pi"><div class="pi-num">5</div><div><div class="pi-title">포장 및 출하</div><div class="pi-desc">금속 검출 및 중량 검사를 거쳐 다양한 형태로 포장 후 냉장 유통</div></div></div>
+  </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════ PRODUCTS ═══════════════ -->
+<div id="products">
+  <div class="sh">
+    <div class="sh-label">Product Line-up</div>
+    <div class="sh-title">제품 라인업</div>
+    <div class="sh-desc">베이컨부터 비엔나, 프레스햄, 후랑크, HMR까지 — 진주햄의 프리미엄 육가공 제품 전 라인업을 확인하세요.</div>
+  </div>
+
+  <nav class="cat-nav">
+    <button class="cn-btn active" onclick="goTo('bacon',this)">🥓 베이컨</button>
+    <button class="cn-btn" onclick="goTo('vienna',this)">🍢 비엔나</button>
+    <button class="cn-btn" onclick="goTo('press',this)">🍖 프레스햄</button>
+    <button class="cn-btn" onclick="goTo('frank',this)">🌭 후랑크</button>
+    <button class="cn-btn" onclick="goTo('bulk',this)">🧺 범용제품</button>
+    <button class="cn-btn" onclick="goTo('hmr',this)">🍱 HMR</button>
+  </nav>
+
+  <!-- ── 베이컨 ── -->
+  <div class="ps" id="bacon">
+    <div class="ps-head"><div class="cat-badge cb-bacon">🥓 베이컨 / Bacon</div></div>
+    <div class="product-cards">
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주햄 베이컨 골드</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 96.4%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주햄 베이컨 골드 Ⅰ</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 94.31%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">50</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">쿡베이컨</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 94.31%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">쿡우삼겹</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">우육 86%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 비엔나 ── -->
+  <div class="ps" id="vienna">
+    <div class="ps-head"><div class="cat-badge cb-vienna">🍢 비엔나 / Vienna</div></div>
+    <div class="product-cards">
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">국내산 돈육으로 만든 문어모양 비엔나</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">240g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 89.23%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">16</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">육공방 줄줄이 비엔나</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">240g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 89.02%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">16</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">국내산 돈육으로 만든 한입 비엔나</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">240g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 88.9%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">16</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">줄줄이 비엔나 칼집 (냉동)</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">계육 38.6% 돈육 34.7%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">문어모양 비엔나</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">계육 53% 돈육23.9%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">닭가슴살 동글비엔나</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">계육 84.17%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">줄줄이비엔나 그릴</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 90.38%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주햄 요리비엔나</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">계육 78.8%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">토판염으로 맛을 낸 비엔나</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 93.9%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">토판염으로 맛을 낸 칼집 비엔나</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 93.9%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 프레스햄 ── -->
+  <div class="ps" id="press">
+    <div class="ps-head"><div class="cat-badge cb-press">🍖 프레스햄 / Press Ham</div></div>
+    <div class="product-cards">
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주햄 후레시팜</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">2,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 87%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">6</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">국내산 돈육으로 만든 담백한 김밥햄</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">260g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 90.4%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">40</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주햄 페파로니</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 95.5$</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주햄 본레스햄 플러스</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">3,900g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 92.8%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">3</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">더 맛있는 바른햄 48세절</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">계육 91.37%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">토판염으로 맛을 낸 스모크햄</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 94.9%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">토판염으로 맛을 낸 네모난 햄슬라이스</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 94.9%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">얇은햄 슬라이스</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 93.87%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">프리미엄 스모크햄</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 84.74%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">프리미엄 스모크햄 (4K)</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">4,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 84.74%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">3</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주햄 골드 스모크햄 (세절88)</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 63% 계육 13%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">국내산 돈육으로 만든 담백한 슬라이스햄</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">100g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 90.4%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">40</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주햄 더블스모크 불고기햄</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 65% 계육 12%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 후랑크 ── -->
+  <div class="ps" id="frank">
+    <div class="ps-head"><div class="cat-badge cb-frank">🌭 후랑크 / Frank</div></div>
+    <div class="product-cards">
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">켄터키소시지 Ⅱ</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">700g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 40% 계육 24%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">12</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">스모크 소시지</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">450g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 90.75%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">16</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">보스턴 오리지널 소시지</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">300g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 73% 우육 15%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">40</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주햄 롱부어스트 소시지</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 92.68%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">김밥용 소시지</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 93.37%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">닭가슴살 프랑크 옥수수콘</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">950g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">계육 71.95%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">12</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">페퍼맛 스모크 소시지</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">900g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 91.15%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">킬바사</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">180g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 93.48%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">30</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">오스트리안 소시지 토마토</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">350g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육85.5%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">브랏부어스트 오리지널</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">350g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육93.96%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">F빅소시지</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 36.35% 계육36.35%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">F후랑크</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">990g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 36.35% 계육 36.35%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">왕소시지</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,080g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 90.82%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">숯불향 소시지</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">계육 62%, 돈육14.72%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">후랑크 오리지널</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,050g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv">돈육 39.36%, 계육 37.48%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주햄 레귤러소시지</div></div>
+        <div class="pc-specs c4">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">육함량</div><div class="sv g">돈육 92.64%</div></div>
+          <div class="spec"><div class="sl">보관방법</div><div class="sv">냉동</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 범용제품 ── -->
+  <div class="ps" id="bulk">
+    <div class="ps-head"><div class="cat-badge cb-bulk">🧺 범용제품 / Bulk Items</div></div>
+
+    <div class="bulk-cat-title">축육</div>
+    <div class="bulk-grid">
+      <div class="bg-card"><div class="bg-name">진주햄 요리비엔나</div><div class="bg-shelf">냉장보관 35일</div><div class="bg-info">기계발골육 78.83% </div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">8g×125ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">줄줄이비엔나 칼집</div><div class="bg-shelf">냉장보관 35일</div><div class="bg-info">닭고기 38.64%(국산/기계발골육), 돼지고기 34.78%(지방일부사용/국산)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">8g×125ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">문어모양 비엔나 오리지널</div><div class="bg-shelf">냉동보관 180일</div><div class="bg-info">돼지고기 84.31%(지방일부사용/국산)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">11g×91ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">문어모양 비엔나</div><div class="bg-shelf">냉동보관 180일</div><div class="bg-info">닭고기 53.45%(국산/기계발골육), 돼지고기 23.96%(지방일부사용/국산)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">11g×91ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">천하장사 오리지널 후랑크</div><div class="bg-shelf">냉장보관 35일</div><div class="bg-info">돼지고기 90.87% (지방일부사용/국산)</div><div class="bg-specs"><span class="bg-spec">90g</span><span class="bg-spec">박스 50본입</span><span class="bg-spec">90g×1ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">천하장사 매콤달콤 후랑크</div><div class="bg-shelf">냉장보관 35일</div><div class="bg-info">돼지고기 78.78% (지방일부사용/국산) </div><div class="bg-specs"><span class="bg-spec">90g</span><span class="bg-spec">박스 50본입</span><span class="bg-spec">90g×1ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">킬바사</div><div class="bg-shelf">냉장보관  35일</div><div class="bg-info">돼지고기 93.48% (지방일부사용/국산)</div><div class="bg-specs"><span class="bg-spec">180g</span><span class="bg-spec">박스 30본입</span><span class="bg-spec">180g×1ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">진주햄 후랑크소시지 오리지널</div><div class="bg-shelf">냉동보관 270일</div><div class="bg-info">닭고기 65.29%(국산/기계발골육), 돼지고기 15.76%(지방일부사용/국산)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">100g×10ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">브랏부어스트</div><div class="bg-shelf">냉장보관 30일</div><div class="bg-info">돼지고기 93.38% (지방일부사용/국산)</div><div class="bg-specs"><span class="bg-spec">350g</span><span class="bg-spec">박스 20본입</span><span class="bg-spec">70g×5ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">오스트리안소시지 토마토</div><div class="bg-shelf">냉장보관 30일</div><div class="bg-info">돼지고기 85.50% (지방일부사용/국산) </div><div class="bg-specs"><span class="bg-spec">350g</span><span class="bg-spec">박스 20본입</span><span class="bg-spec">70g×5ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">BBQ 오색그릴소시지</div><div class="bg-shelf">냉장보관 40일</div><div class="bg-info">돼지고기 85.96% (국산)</div><div class="bg-specs"><span class="bg-spec">630g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">70g×9ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">캠쿡 그릴후랑크</div><div class="bg-shelf">냉장보관 40일</div><div class="bg-info">돼지고기 53.4% (국산) 닭고기 26.74%(국산)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">85g×12ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">진주햄 켄터키 후랑크</div><div class="bg-shelf">냉장보관 40일</div><div class="bg-info">닭고기 66.5% (기계발골육/국산), 돼지고기 11.74% (국산)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">28g×36ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">김밥용 소시지</div><div class="bg-shelf">냉동보관 180일</div><div class="bg-info">돼지고기 93.3% (지방일부사용/국산)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">43.5g×23ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">진주햄 베이컨 골드 Ⅰ</div><div class="bg-shelf">냉동보관 365일</div><div class="bg-info">돼지고기(삼겹살) 94.31% (외국산)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 12본입</span><span class="bg-spec">20g×50ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">진주햄 베이컨 골드</div><div class="bg-shelf">냉동보관 270일</div><div class="bg-info">돼지고기(삼겹살) 96.44% (외국산)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 12본입</span><span class="bg-spec">20g×50ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">진주 샌드위치 햄</div><div class="bg-shelf">냉장보관 30일</div><div class="bg-info">돼지고기 93.87% (국산)</div><div class="bg-specs"><span class="bg-spec">100g</span><span class="bg-spec">박스 40본입</span><span class="bg-spec">16.7g×6ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">더블 스모크 불고기햄</div><div class="bg-shelf">냉장보관 30일</div><div class="bg-info">돼지고기 65.64% (지방일부사용/국산), 닭고기 12.76% (국산/기계발골육)</div><div class="bg-specs"><span class="bg-spec">500g</span><span class="bg-spec">박스 20본입</span><span class="bg-spec">19.2g×26ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">진주햄 슬라이스햄</div><div class="bg-shelf">냉장보관 약 40일</div><div class="bg-info">돼지고기 59.17% (국산), 닭고기 17.40% (국산/기계발골육)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">33.5g×30ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">진주햄 후레시팜</div><div class="bg-shelf">냉동보관 365일</div><div class="bg-info">돼지고기 87.02% (지방일부사용/국산)</div><div class="bg-specs"><span class="bg-spec">2,000g</span><span class="bg-spec">박스 6본입</span><span class="bg-spec">2,000g×1ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">진주햄 스모크햄</div><div class="bg-shelf">냉장보관 40일</div><div class="bg-info">닭고기 71.99% (국산/기계발골육), 돼지고기 3.06% (국산/지방일부사용)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">1,000g×1ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">더블 스모크햄</div><div class="bg-shelf">냉장보관 40일</div><div class="bg-info">돼지고기 65.64% (지방일부사용/국산), 닭고기 12.76% (국산/기계발골육)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">1,000g×1ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">진주햄 더블스모크햄 플러스</div><div class="bg-shelf">냉장보관 40일</div><div class="bg-info">돼지고기 46.38% (지방일부사용/국산), 닭고기 16.05% (국산/기계발골육)</div><div class="bg-specs"><span class="bg-spec">2,500g</span><span class="bg-spec">박스 5본입</span><span class="bg-spec">2,500g×1ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">김밥세절햄 88</div><div class="bg-shelf">냉장보관 35일</div><div class="bg-info">돼지고기 45% (지방일부사용/국산), 닭고기 40% (국산/기계발골육)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">11.4g×88ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">김밥세절햄 120</div><div class="bg-shelf">냉장보관 35일</div><div class="bg-info">돼지고기 45% (지방일부사용/국산), 닭고기 40% (국산/기계발골육)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">8.4g×120ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">골드 스모크햄</div><div class="bg-shelf">냉장보간 40일</div><div class="bg-info">돼지고기 47.16% (지방일부사용/국산), 닭고기 32.12% (국산/기계발골육)</div><div class="bg-specs"><span class="bg-spec">1,000g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">1,000g×1ea</span></div></div>
+    </div>
+    <div class="notice">※ 낱개중량, 봉당입수, 낱개규격은 생산 환경에 따라 오차가 있을 수 있습니다.</div>
+
+    <div class="bulk-cat-title">연육</div>
+    <div class="bulk-grid">
+      <div class="bg-card"><div class="bg-name">천하장사 오리지날</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 체다치즈, 대두단백</div><div class="bg-specs"><span class="bg-spec">84g</span><span class="bg-spec">박스 60본입</span><span class="bg-spec">28g×3ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">천하장사 콰트로치즈</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 콰트로 하이멜트치즈 제이</div><div class="bg-specs"><span class="bg-spec">84g</span><span class="bg-spec">박스 60본입</span><span class="bg-spec">28g×3ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">천하장사 오리지날(지곽)</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 체다치즈, 대두단백</div><div class="bg-specs"><span class="bg-spec">800g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">50g×16ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">천하장사 콰트로치즈(지곽)</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 콰트로 하이멜트치즈 제이</div><div class="bg-specs"><span class="bg-spec">800g</span><span class="bg-spec">박스 10본입</span><span class="bg-spec">50g×16ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">천하장사 오리지날 </div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 체다치즈, 대두단백</div><div class="bg-specs"><span class="bg-spec">980g</span><span class="bg-spec">박스 6본입</span><span class="bg-spec">28g×35ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">천하장사 오리지날</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 체다치즈, 대두단백</div><div class="bg-specs"><span class="bg-spec">1,500g</span><span class="bg-spec">박스 6본입</span><span class="bg-spec">15g×100ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">천하장사 더 건강하닭</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 닭안심살(국내산), 대두단백</div><div class="bg-specs"><span class="bg-spec">448g</span><span class="bg-spec">박스 16본입</span><span class="bg-spec">28g×16ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">더블링 콰트로치즈</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 콰트로치즈 28.82%</div><div class="bg-specs"><span class="bg-spec">250g</span><span class="bg-spec">박스 24본입</span><span class="bg-spec">25g×10ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">더블링 콘&스윗치즈</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 스윗치즈 26.01%, 스위트콘 10.09%</div><div class="bg-specs"><span class="bg-spec">250g</span><span class="bg-spec">박스 24본입</span><span class="bg-spec">25g×10ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">더블링 뿌링치즈</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 뿌링치즈 24.72%</div><div class="bg-specs"><span class="bg-spec">250g</span><span class="bg-spec">박스 24본입</span><span class="bg-spec">25g×10ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">더블링 콰트로치즈</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육, 콰트로치즈 28.82%</div><div class="bg-specs"><span class="bg-spec">450g</span><span class="bg-spec">박스 20본입</span><span class="bg-spec">45g×10ea</span></div></div>
+      <div class="bg-card"><div class="bg-name">더블링 콘&스윗치즈</div><div class="bg-shelf">실온보관 120일</div><div class="bg-info">연육</div><div class="bg-specs"><span class="bg-spec">450g</span><span class="bg-spec">박스 12본입</span><span class="bg-spec">45g×10ea</span></div></div>
+    </div>
+    <div class="notice">※ 낱개중량, 봉당입수, 낱개규격은 생산환경에 따라 오차가 있을 수 있습니다.</div>
+  </div>
+
+  <!-- ── HMR ── -->
+  <div class="ps" id="hmr">
+    <div class="ps-head"><div class="cat-badge cb-hmr">🍱 HMR / 가정간편식</div></div>
+    <div class="product-cards">
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">김말이 순한맛</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">당면,튀김가루,옥수수전분,김</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">김말이 매운맛</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">당면,튀김가루,옥수수전분,김</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">얇은피 고기 만두</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">800g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">돼지고기,부추,밀가루</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">명품 왕만두</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">2,100g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">돼지고기,밀가루,부추</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">4</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">포자고기 만두</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">168g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">밀가루,돼지고기,부추,당면</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">30</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">포자김치 만두</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">168g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">밀가루,김치,무,돼지고기</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">30</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">씬도우 화덕피자 석쇠불고기</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">322g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">치즈,빵류,소스,석쇠불고기</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">씬도우 화덕피자 콰트로치즈</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">270g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">빵류,치즈1,소스,치즈2,치즈3,치즈4</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">씬도우 화덕피자 페퍼로니</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">327g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">치즈,빵류,소스,페퍼로니</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">방과후 핫도그</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">돼지고기,닭고기,밀가루</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">골드피자 콤비네이션</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">600g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">곡류가공품,치즈,피자소스</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">모듬 꼬치 어묵탕</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">400g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">어묵,어묵스프</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">25</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">삼각 떡갈비</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">700g / 1,200g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">돼지고기,닭고기,떡갈비양념장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">천하장사 롱츄러스</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">밀가루,달걀,마가린</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">천하장사 치즈스틱</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">프라이드치즈</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">천하장사 미니츄러스</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">215g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">밀가루,곡류가공품,계피설탕</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">천하장사 맥앤치즈볼</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">350g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">체다치즈,맥앤치즈소스</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주 납작군만두</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">700g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">돼지고기,백김치</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주 한입쏙물만두</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">700g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">돼지고기,백김치</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">진주 미역쌀국수</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">94g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">밀가루,쌀가루,미역</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">20</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">와사비맛 쌈무</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">3,000g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">무,정제수,천일염</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">4</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">새콤한맛 쌈무</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">3,000g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">무,정제수,천일염</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">4</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">반달 단무지</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">3,000g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">절임무,정제수,천일염</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">4</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">썬관 김밥 단무지</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">3,000g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">절임무,정제수,천일염</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">4</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">포차 순대</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">500g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">당면,돼지소장,돈혈</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">15</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">포차 순대</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">당면,돼지소장,돈혈</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">생생 우엉 절임</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">1,000g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">염장우엉,산분해간장,정제소금</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">6</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">훈제오리 오메가3</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">400g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">오리고기(국산),우유,하이오메가아마인유</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">10</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">쇠고기 육포</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">15g / 45g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">쇠고기,분말간장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">50 / 30</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pc-top"><div class="pc-name">갈릭 돈육포</div></div>
+        <div class="pc-specs c3">
+          <div class="spec"><div class="sl">총중량</div><div class="sv">15g / 45g</div></div>
+          <div class="spec"><div class="sl">주원료</div><div class="sv">돼지고기,의성마늘,분말간장</div></div>
+          <div class="spec"><div class="sl">박스입수</div><div class="sv">50 / 30</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CUSTOMIZING ═══════════════ -->
+<div class="section" id="customizing">
+  <div class="sh">
+    <div class="sh-label">Customizing</div>
+    <div class="sh-title">맞춤형 제품<br>개발 서비스</div>
+    <div class="sh-desc">진주햄은 고객사의 니즈와 제품 사양, 유통 채널 특성을 반영해 최적화된 맞춤형 제품을 제안합니다.</div>
+  </div>
+  <div class="custom-grid">
+    <div class="cus-card"><div class="cus-icon">🥩</div><div class="cus-title">원재료</div><div class="cus-desc">제품 컨셉에 맞는 다양한 원재료 선택 및 개발 (돈육, 무항생제 돈육, 수입육, 닭가슴살, 어육, 식물성 대체육 등)</div></div>
+    <div class="cus-card"><div class="cus-icon">🧪</div><div class="cus-title">부재료</div><div class="cus-desc">용도에 적합한 케이싱 및 부재료 선택(천연돈장, 콜라겐, 셀룰로스, 화이브러스, 플라스틱 케이싱 등)</div></div>
+    <div class="cus-card"><div class="cus-icon">⚙️</div><div class="cus-title">배합</div><div class="cus-desc">진주햄 표준 배합 기반의 최적 레시피 적용 가능</div></div>
+    <div class="cus-card"><div class="cus-icon">📏</div><div class="cus-title">제품단량</div><div class="cus-desc">중량, 길이, 규격 등 제품 스펙 맞춤 설계 가능</div></div>
+    <div class="cus-card"><div class="cus-icon">📦</div><div class="cus-title">포장형태</div><div class="cus-desc">유통 환경과 제품 특성에 맞는 다양한 포장 방식 적용</div></div>
+    <div class="cus-card"><div class="cus-icon">🔥</div><div class="cus-title">훈연</div><div class="cus-desc">훈연 강도와 공정 조절을 통한 색상 및 풍미 구현</div></div>
+  </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════ CLIENTS ═══════════════ -->
+<div class="dark-bg" id="clients">
+  <div style="padding:0 22px">
+    <div class="sh" style="padding-left:0;padding-right:0">
+      <div class="sh-label">Key Clients</div>
+      <div class="sh-title light">주요 거래처</div>
+      <div class="sh-desc light">다양한 채널과의 오랜 신뢰 관계를 바탕으로 지속적인 품질 공급을 이어가고 있습니다.</div>
+    </div>
+    <div class="client-grid">
+      <div class="cl-item t1">삼양사</div>
+      <div class="cl-item t1">오아시스마켓</div>
+      <div class="cl-item t1">풀무원</div>
+      <div class="cl-item t1">기업과사람들</div>
+      <div class="cl-item t1">삼성웰스토리</div>
+      <div class="cl-item t1">풀무원</div>
+      <div class="cl-item">신세계푸드</div>
+      <div class="cl-item">이마트24</div>
+      <div class="cl-item">우양</div>
+      <div class="cl-item">CU</div>
+      <div class="cl-item">GS25</div>
+      <div class="cl-item">세븐일레븐</div>
+      <div class="cl-item">성심당</div>
+      <div class="cl-item">얌샘김밥</div>
+      <div class="cl-item">역전할머니맥주</div>
+      <div class="cl-item">동원홈푸드</div>
+      <div class="cl-item">로봇김밥</div>
+      <div class="cl-item">샐러디</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CERT ═══════════════ -->
+<div class="section" id="cert">
+  <div class="sh">
+    <div class="sh-label">Quality Certification</div>
+    <div class="sh-title">품질관리 인증</div>
+    <div class="sh-desc">진주햄은 국내외 식품 안전 관련 인증을 보유하고 있습니다.</div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-badge fssc">FSSC 22000</div>
+      <div class="cert-name">Food Safety System Certification 22000</div>
+      <div class="cert-desc">식품안전경영시스템 국제 인증.</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge haccp">HACCP</div>
+      <div class="cert-name">식품안전관리인증기준 (베이컨,소시지류,햄류)</div>
+      <div class="cert-desc">한국식품안전관리인증원 발급. 생산 전 공정 위생 관리 인증.</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge haccp">HACCP</div>
+      <div class="cert-name">식품안전관리인증기준 (어육소시지)</div>
+      <div class="cert-desc">서울식품안전관리인증기관 발급. 소분 처리 공정 위생 인증.</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge eu">EU 수출 인증</div>
+      <div class="cert-name">EU 수출 수산물 인증</div>
+      <div class="cert-desc">유럽연합 수출 기준에 적합한 위생·품질 수준 인증.</div>
+    </div>
+    <div class="cert-card" style="grid-column:1/-1">
+      <div class="cert-badge" style="background:#FFF8E0;color:#7A5A00;">중국 수출 인증</div>
+      <div class="cert-name">중국 수출 수산물 인증</div>
+      <div class="cert-desc">한국식품안전관리인증원 발급. 중국 시장 수출을 위한 위생 및 품질 인증.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<div class="contact-bg" id="contact">
+  <div style="padding:0 22px">
+    <div class="sh" style="padding-left:0;padding-right:0">
+      <div class="sh-label">Contact Us</div>
+      <div class="sh-title light">연락처 안내</div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-label">서울사무소</div>
+        <div class="contact-addr">서울시 송파구 송파대로 403<br>제이시너지타워 5층</div>
+        <div class="contact-tel">02-563-6166</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">논산공장</div>
+        <div class="contact-addr">충청남도 논산시 가야곡면 매죽헌로 638번길 24</div>
+        <div class="contact-tel">041-741-9040</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">양산공장</div>
+        <div class="contact-addr">경상남도 양산시 유산공단7길 39</div>
+        <div class="contact-tel">055-387-5001</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">고객만족센터</div>
+        <div class="contact-addr">무료 고객 상담</div>
+        <div class="contact-tel">080-387-5001</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<div class="hero-logo">
+    <img src="https://drive.google.com/thumbnail?id=1C4qro3B0Bfr_0tTqXjr7g5Xd1jXGXRBR" alt="Jinju" style="height:60px; width:auto; object-fit:contain;" />
+  </div>
+
+  <div class="footer-info">
+    최초의 자부심으로 최고의 품질을 지켜갑니다<br>
+    대한민국 최초의 육가공 기업, 진주햄
+  </div>
+  <a href="https://www.jinju1963.co.kr" class="footer-url">🌐 www.jinju1963.co.kr</a>
+</div>
+
+</div><!-- /page -->
+
+<script>
+  function goTo(id, btn) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const offset = 56;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+    document.querySelectorAll('.cn-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Scroll spy
+  const spySections = ['bacon','vienna','press','frank','bulk','hmr'];
+  const spyBtns = document.querySelectorAll('.cn-btn');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    spySections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 100) current = id;
+    });
+    spyBtns.forEach((btn, i) => btn.classList.toggle('active', spySections[i] === current));
+  }, { passive: true });
+</script>
+</body>
+</html>

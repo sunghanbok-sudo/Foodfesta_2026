@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>진주햄 제품소개</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #B8860B;
+      --gold-light: #D4A840;
+      --gold-pale: #F5E9C8;
+      --gold-shine: #FFD966;
+      --cream: #FDFAF4;
+      --ivory: #F7F2E8;
+      --warm-white: #FFFEF9;
+      --dark: #1C1508;
+      --mid: #4A3C28;
+      --light-text: #8A7560;
+      --divider: rgba(184, 134, 11, 0.25);
+      --card-shadow: 0 8px 40px rgba(184, 134, 11, 0.12);
+      --card-hover: 0 20px 60px rgba(184, 134, 11, 0.22);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--cream);
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND ─────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(212, 168, 64, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 100% 80%, rgba(184, 134, 11, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 0% 60%, rgba(255, 217, 102, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 60px;
+    }
+
+    /* ── HEADER ─────────────────────────────────── */
+    .header {
+      width: 100%;
+      padding: 56px 32px 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold-pale), #FFF8E8);
+      border: 1px solid rgba(184, 134, 11, 0.3);
+      border-radius: 100px;
+      padding: 6px 18px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.1s forwards;
+    }
+
+    .header-badge span {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .badge-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--gold-light);
+      border-radius: 50%;
+    }
+
+    .logo-area {
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.25s forwards;
+    }
+
+    .logo-main {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .logo-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .header-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 28px auto 0;
+      width: 200px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    .header-divider::before,
+    .header-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-light), transparent);
+    }
+
+    .divider-diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--gold-light);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ── HERO VISUAL ─────────────────────────────── */
+    .hero-visual {
+      width: calc(100% - 48px);
+      height: 180px;
+      background: linear-gradient(135deg,
+        #1C1508 0%,
+        #3A2A10 30%,
+        #5A3F1A 60%,
+        #2C1E0A 100%);
+      border-radius: 20px;
+      margin: 0 24px 40px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+      box-shadow: 0 16px 50px rgba(28, 21, 8, 0.25), 0 2px 0 rgba(255,255,255,0.06) inset;
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 30% 50%, rgba(212, 168, 64, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 80% 30%, rgba(255, 217, 102, 0.12) 0%, transparent 50%);
+    }
+
+    /* decorative rings */
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      right: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 168, 64, 0.2);
+      box-shadow:
+        0 0 0 30px rgba(212, 168, 64, 0.07),
+        0 0 0 60px rgba(212, 168, 64, 0.04);
+    }
+
+    .hero-text-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 36px;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: rgba(212, 168, 64, 0.8);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFF;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold-shine);
+    }
+
+    .hero-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.7;
+    }
+
+    /* ── SECTION LABEL ──────────────────────────── */
+    .section-label {
+      width: 100%;
+      padding: 0 28px;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+
+    .section-label-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label-text {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--light-text);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .section-label-line {
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    /* ── CARDS ──────────────────────────────────── */
+    .cards {
+      width: 100%;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--warm-white);
+      border-radius: 20px;
+      border: 1px solid rgba(184, 134, 11, 0.12);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.35s ease;
+      opacity: 0;
+      position: relative;
+    }
+
+    .card:nth-child(1) { animation: fadeUp 0.7s ease 0.85s forwards; }
+    .card:nth-child(2) { animation: fadeUp 0.7s ease 1.0s forwards; }
+    .card:nth-child(3) { animation: fadeUp 0.7s ease 1.15s forwards; }
+
+    .card:active {
+      transform: scale(0.975);
+      box-shadow: var(--card-shadow);
+    }
+
+    .card-inner {
+      display: flex;
+      align-items: stretch;
+      min-height: 120px;
+    }
+
+    /* Left accent bar */
+    .card-accent {
+      width: 5px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    }
+
+    .card--red .card-accent {
+      background: linear-gradient(180deg, #E05050, #C8202C);
+    }
+
+    .card--navy .card-accent {
+      background: linear-gradient(180deg, #2A4D9E, #0D1B3E);
+    }
+
+    .card--ivory .card-accent {
+      background: linear-gradient(180deg, #D4A840, #8B6914);
+    }
+
+    /* Icon box */
+    .card-icon-wrap {
+      width: 90px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card--red .card-icon-wrap {
+      background: linear-gradient(135deg, #FFF0F0, #FFE4E4);
+    }
+
+    .card--navy .card-icon-wrap {
+      background: linear-gradient(135deg, #EEF2FF, #E0E8FF);
+    }
+
+    .card--ivory .card-icon-wrap {
+      background: linear-gradient(135deg, #FFF8E8, #F5E9C8);
+    }
+
+    .card-icon {
+      font-size: 36px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));
+    }
+
+    /* Card body */
+    .card-body {
+      flex: 1;
+      padding: 20px 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .card--red .card-tag { color: #C8202C; }
+    .card--navy .card-tag { color: #1A2D5A; }
+    .card--ivory .card-tag { color: #8B6914; }
+
+    .tag-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .card--red .tag-dot { background: #C8202C; }
+    .card--navy .tag-dot { background: #1A2D5A; }
+    .card--ivory .tag-dot { background: #8B6914; }
+
+    .card-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--light-text);
+      line-height: 1.6;
+    }
+
+    /* Arrow */
+    .card-arrow {
+      display: flex;
+      align-items: center;
+      padding: 0 18px 0 8px;
+      flex-shrink: 0;
+    }
+
+    .arrow-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card--red .arrow-circle { background: rgba(200, 32, 44, 0.08); }
+    .card--navy .arrow-circle { background: rgba(13, 27, 62, 0.07); }
+    .card--ivory .arrow-circle { background: rgba(184, 134, 11, 0.1); }
+
+    .arrow-circle svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .card--red .arrow-circle svg { stroke: #C8202C; }
+    .card--navy .arrow-circle svg { stroke: #1A2D5A; }
+    .card--ivory .arrow-circle svg { stroke: #8B6914; }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    .footer {
+      margin-top: 50px;
+      padding: 0 24px;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.3s forwards;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--divider), transparent);
+      margin-bottom: 24px;
+    }
+
+    .footer-logo {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mid);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--light-text);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── ANIMATIONS ─────────────────────────────── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ripple on tap */
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.2s ease;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .card:active::after {
+      background: rgba(255,255,255,0.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-badge">
+        <div class="badge-dot"></div>
+        <span>Product Catalog 2026</span>
+        <div class="badge-dot"></div>
+      </div>
+      <div class="logo-area">
+        <div class="logo-main">진주햄 제품소개</div>
+        <div class="logo-sub">Jinjuham Premium Products</div>
+      </div>
+      <div class="header-divider">
+        <div class="divider-diamond"></div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero-visual">
+      <div class="hero-text-wrap">
+        <div class="hero-eyebrow">Since 1963 · 진주햄</div>
+        <div class="hero-title">대한민국이 사랑한<br /><em>프리미엄 식품</em>의 역사</div>
+        <div class="hero-desc">천하장사·햄류·치즈까지<br />진주햄의 모든 제품을 만나보세요</div>
+      </div>
+    </div>
+
+    <!-- SECTION LABEL -->
+    <div class="section-label">
+      <div class="section-label-inner">
+        <span class="section-label-text">제품 카탈로그</span>
+        <div class="section-label-line"></div>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards">
+
+      <!-- 1. 국민간식 천하장사 -->
+      <a class="card card--red" href="국민간식_천하장사.html">
+        <div class="card-inner">
+          <div class="card-accent"></div>
+          <div class="card-icon-wrap">
+            <!-- 천하장사 소시지 SVG 일러스트 -->
+            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 3px 8px rgba(0,0,0,0.18))">
+              <!-- 소시지 본체: 세로 방향, 살짝 기울어짐 -->
+              <g transform="translate(36,36) rotate(-8)">
+
+                <!-- 소시지 몸통 메인 (노란 케이싱) -->
+                <rect x="-9" y="-26" width="18" height="52" rx="9" fill="url(#sausageGrad)"/>
+
+                <!-- 광택 하이라이트 -->
+                <rect x="-5.5" y="-22" width="5" height="42" rx="2.5" fill="url(#highlight)" opacity="0.55"/>
+
+                <!-- 라벨 배경 (빨간 띠) -->
+                <rect x="-9" y="-8" width="18" height="16" fill="url(#labelGrad)"/>
+
+                <!-- 라벨 흰색 테두리 선 -->
+                <rect x="-9" y="-8" width="18" height="1.2" fill="rgba(255,255,255,0.6)"/>
+                <rect x="-9" y="6.8" width="18" height="1.2" fill="rgba(255,255,255,0.6)"/>
+
+                <!-- 라벨 텍스트: 천하장사 빅 -->
+                <text x="0" y="-1.5" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-weight="900" font-size="3.8" fill="white" letter-spacing="0.3">천하장사</text>
+                <text x="0" y="4.5" text-anchor="middle" font-family="'Playfair Display',serif" font-weight="700" font-size="4.2" fill="#FFD966" letter-spacing="0.8">Big</text>
+
+                <!-- 위쪽 클립 (금속 집게) -->
+                <ellipse cx="0" cy="-26" rx="4.5" ry="2.2" fill="#C8A030"/>
+                <ellipse cx="0" cy="-26" rx="3" ry="1.3" fill="#E8C050"/>
+                <!-- 클립 실 -->
+                <line x1="0" y1="-28.2" x2="0" y2="-32" stroke="#8B6914" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="0" cy="-32.5" r="1.4" fill="#C8A030"/>
+
+                <!-- 아래쪽 클립 -->
+                <ellipse cx="0" cy="26" rx="4.5" ry="2.2" fill="#C8A030"/>
+                <ellipse cx="0" cy="26" rx="3" ry="1.3" fill="#E8C050"/>
+                <!-- 클립 실 -->
+                <line x1="0" y1="28.2" x2="0" y2="32" stroke="#8B6914" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="0" cy="32.5" r="1.4" fill="#C8A030"/>
+
+                <!-- 케이싱 자연스러운 주름 음영 -->
+                <rect x="-9" y="-26" width="18" height="52" rx="9" fill="url(#sideShade)" opacity="0.35"/>
+
+              </g>
+
+              <!-- 그라디언트 정의 -->
+              <defs>
+                <linearGradient id="sausageGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#C8940A"/>
+                  <stop offset="20%" stop-color="#E8B830"/>
+                  <stop offset="50%" stop-color="#F5D060"/>
+                  <stop offset="80%" stop-color="#D4A020"/>
+                  <stop offset="100%" stop-color="#A87010"/>
+                </linearGradient>
+                <linearGradient id="highlight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="white" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="white" stop-opacity="0.05"/>
+                </linearGradient>
+                <linearGradient id="labelGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#9B1010"/>
+                  <stop offset="40%" stop-color="#C8202C"/>
+                  <stop offset="60%" stop-color="#C8202C"/>
+                  <stop offset="100%" stop-color="#8B0A10"/>
+                </linearGradient>
+                <linearGradient id="sideShade" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#5A3800" stop-opacity="0.5"/>
+                  <stop offset="45%" stop-color="transparent" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#3A2200" stop-opacity="0.45"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">
+              <div class="tag-dot"></div>
+              전국민의 천하장사
+            </div>
+            <div class="card-title">국민간식<br />천하장사</div>
+            <div class="card-desc">대한민국 대표 소시지</div>
+          </div>
+          <div class="card-arrow">
+            <div class="arrow-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 2. 진주햄 햄류 -->
+      <a class="card card--navy" href="진주햄_햄류.html">
+        <div class="card-inner">
+          <div class="card-accent"></div>
+          <div class="card-icon-wrap">
+            <span class="card-icon">🥩</span>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">
+              <div class="tag-dot"></div>
+              프리미엄 햄의 역사
+            </div>
+            <div class="card-title">진주햄<br />햄류</div>
+            <div class="card-desc">60년 전통의 프리미엄 햄</div>
+          </div>
+          <div class="card-arrow">
+            <div class="arrow-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 3. 장안유업 치즈 -->
+      <a class="card card--ivory" href="장안유업_치즈.html">
+        <div class="card-inner">
+          <div class="card-accent"></div>
+          <div class="card-icon-wrap">
+            <span class="card-icon">🧀</span>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">
+              <div class="tag-dot"></div>
+              치즈의 모든것
+            </div>
+            <div class="card-title">장안유업<br />치즈</div>
+            <div class="card-desc">신선한 풍미의 프리미엄 치즈</div>
+          </div>
+          <div class="card-arrow">
+            <div class="arrow-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-divider"></div>
+      <div class="footer-logo">진주햄 주식회사</div>
+      <div class="footer-copy">© 2025 Jinjuham Co., Ltd. All rights reserved.</div>
+    </footer>
+
+  </div>
+</body>
+</html>
